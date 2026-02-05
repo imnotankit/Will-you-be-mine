@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Do You Love Me?</title>
+    <style>
+        body {
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; margin: 0; background-color: #fce4ec;
+            font-family: sans-serif; overflow: hidden; touch-action: manipulation;
+        }
+        .container {
+            background: white; padding: 25px; border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1); width: 85%;
+            max-width: 350px; text-align: center;
+        }
+        img { width: 140px; height: 140px; object-fit: contain; margin-bottom: 15px; }
+        h2 { font-size: 22px; color: #111; margin: 10px 0 5px 0; font-weight: bold; }
+        p { font-size: 14px; color: #555; margin-bottom: 20px; }
+        .btn-group { display: flex; justify-content: center; gap: 20px; height: 50px; position: relative; }
+        button {
+            padding: 10px 25px; font-size: 16px; border: none;
+            border-radius: 5px; cursor: pointer; font-weight: bold;
+            background-color: #f0f0f0; color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="quizCard">
+        <div id="imgPlaceholder" style="font-size: 100px; margin-bottom: 20px;">🐱</div>
+        <h2 id="mainHeading">DO you love me? 🥰</h2>
+        <p id="subHeading">~Ankit is all yours</p>
+        
+        <div class="btn-group">
+            <button id="yesBtn" onclick="celebrate()">Yes</button>
+            <button id="noBtn" onclick="handleNo()">No</button>
+        </div>
+    </div>
+
+    <script>
+        let clickCount = 0;
+        const noBtn = document.getElementById('noBtn');
+        const imgDiv = document.getElementById('imgPlaceholder');
+        const mainH = document.getElementById('mainHeading');
+        const subH = document.getElementById('subHeading');
+
+        // Using reliable emoji-based visuals to ensure they never "disappear"
+        function handleNo() {
+            clickCount++;
+            
+            if (clickCount === 1) {
+                imgDiv.innerHTML = "👇";
+                mainH.innerText = "Please think again! 🙄";
+                subH.innerText = "itni jaldi nahi matt bolo 👆";
+            } 
+            else if (clickCount === 2) {
+                imgDiv.innerHTML = "😫";
+                mainH.innerText = "Ek aur baar Soch lo! 😫";
+                subH.innerText = "kyu aisa kar rahi ho 😟";
+            } 
+            else if (clickCount >= 3) {
+                imgDiv.innerHTML = "🙄";
+                mainH.innerText = "Baby Man jao na! Kitna bhav khaogi 🙄";
+                subH.innerText = "bhut glt baat hai yaar 😟";
+                
+                // Button starts flying exactly as in your video
+                const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+                const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+                noBtn.style.position = "fixed";
+                noBtn.style.left = x + 'px';
+                noBtn.style.top = y + 'px';
+            }
+        }
+
+        function celebrate() {
+            document.getElementById('quizCard').innerHTML = `
+                <div style="font-size: 100px; margin-bottom: 20px;">😘</div>
+                <h2>Hehehehe, I knew it! Love you a lot 😘</h2>
+            `;
+        }
+    </script>
+</body>
+</html>
